@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiaura — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:    #2d1a24;
+      --mist:   #fdf0f5;
+      --accent: #c2547a;
+      --soft:   #e8a0bb;
+      --white:  #ffffff;
+      --max:    720px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--mist);
+      color: var(--ink);
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── MUSIC SYMBOLS BACKGROUND ── */
+    #music-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .note {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatNote linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatNote {
+      0%   { transform: translateY(0)   rotate(0deg)   scale(0.8); opacity: 0; }
+      10%  { opacity: 0.13; }
+      80%  { opacity: 0.09; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.1); opacity: 0; }
+    }
+
+    header, nav, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 72px 24px 56px;
+      text-align: center;
+    }
+
+    .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      letter-spacing: -0.01em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      color: var(--soft);
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── NAV DOTS ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      background: var(--ink);
+      padding-bottom: 32px;
+    }
+
+    nav a {
+      color: var(--soft);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--white); }
+
+    /* ── SECTIONS ── */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    section {
+      padding: 56px 0 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      max-width: 62ch;
+      color: #333;
+    }
+
+    /* ── RESEARCH CARD ── */
+    .research-card {
+      background: var(--white);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 28px 32px;
+      margin-top: 28px;
+    }
+
+    .research-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .research-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      background: var(--mist);
+      border: 1px solid var(--soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+
+    /* ── DATA STORY ── */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .story-block {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .story-block .label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .story-block p {
+      font-size: 0.88rem;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    .story-block.wide {
+      grid-column: 1 / -1;
+    }
+
+    /* ── DIVIDER ── */
+    hr {
+      border: none;
+      border-top: 1px solid #d8dde8;
+      margin-top: 56px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 0.8rem;
+      color: #999;
+    }
+
+    /* ── CHARTS ── */
+    .chart-block {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px 24px 20px;
+      margin-top: 16px;
+      grid-column: 1 / -1;
+    }
+
+    .chart-block .label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .chart-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .chart-tab {
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--soft);
+      background: var(--mist);
+      color: var(--accent);
+      transition: all 0.2s;
+    }
+
+    .chart-tab.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    .chart-panel { display: none; }
+    .chart-panel.active { display: block; }
+
+    /* Bar chart rows */
+    .c-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .c-label {
+      font-size: 0.8rem;
+      color: #666;
+      min-width: 150px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .c-track {
+      flex: 1;
+      height: 9px;
+      background: var(--mist);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .c-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+
+    .c-num {
+      font-size: 0.75rem;
+      color: #aaa;
+      min-width: 20px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Donut */
+    .donut-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .donut-svg-wrap { flex-shrink: 0; }
+
+    .donut-legend { flex: 1; min-width: 160px; }
+
+    .d-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 0.82rem;
+      color: #666;
+    }
+
+    .d-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .d-val {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Heatmap */
+    .heat-wrap {
+      overflow-x: auto;
+    }
+
+    .heat-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 4px;
+      font-size: 0.75rem;
+    }
+
+    .heat-table th {
+      font-weight: 500;
+      color: #aaa;
+      text-align: center;
+      padding: 2px 4px;
+    }
+
+    .heat-table td.row-label {
+      font-size: 0.78rem;
+      color: #666;
+      text-align: right;
+      padding-right: 8px;
+      white-space: nowrap;
+    }
+
+    .heat-cell {
+      border-radius: 5px;
+      text-align: center;
+      padding: 7px 4px;
+      font-weight: 500;
+      transition: transform 0.15s;
+    }
+
+    .heat-cell:hover { transform: scale(1.08); cursor: default; }
+
+    .chart-note {
+      font-size: 0.75rem;
+      color: #bbb;
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    @media (max-width: 500px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-block.wide { grid-column: auto; }
+      .c-label { min-width: 110px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="music-bg"></div>
+
+  <header>
+    <div class="name">Kiaura</div>
+    <p class="tagline">York College · Freshman · Audio Technology &amp; Music Research</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#data-story">My Data Story</a>
+  </nav>
+
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-label">About Me</div>
+      <h2>Passionate about sound,<br>driven by curiosity.</h2>
+      <p>
+        I'm a freshman at York College with a deep love for music and the technology
+        behind how we hear it. Whether it's a pair of studio monitors or a pair of
+        earbuds on the subway, I'm drawn to the science and culture of audio. I believe
+        the way people listen shapes the way they experience the world — and I want
+        to understand that connection better.
+      </p>
+      <p style="margin-top: 18px;">
+        That curiosity is what led me to design my own research survey. I wanted to go
+        beyond my own experience and actually ask people — students just like me — how
+        they engage with headphones every day. So I asked about how often they use them,
+        what they use them for, and what type they prefer. Those questions came directly
+        from noticing how differently people around me listen: some never take out their
+        AirPods, others swear by wired setups for schoolwork or gaming.
+      </p>
+      <p style="margin-top: 18px;">
+        I also asked about the factors people weigh when choosing headphones — things
+        like sound quality, comfort, noise cancellation, and price. These questions
+        connect back to my core belief: that the way people listen isn't random. It's
+        shaped by budget, lifestyle, identity, and environment. By understanding what
+        college students actually prioritize, I can start to understand not just what
+        they buy — but why, and what that says about how they experience sound in
+        their daily lives.
+      </p>
+    </section>
+
+    <hr />
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="section-label">Research Focus</div>
+      <h2>Headphone Preferences Among College Students</h2>
+      <p>
+        My research investigates how college students choose, use, and prioritize
+        headphones in their daily lives. Through an original survey of 22 York College
+        students, I explored the relationship between usage habits, device type,
+        connectivity, and the factors that drive purchasing decisions — from sound
+        quality and comfort to price and style.
+      </p>
+
+      <div class="research-card">
+        <h3>Survey Questions Investigated</h3>
+        <p>
+          The survey examined year in college, major, gender, usage frequency,
+          preferred headphone type, primary use cases, and connectivity preference
+          (wired vs. wireless). Respondents also rated nine buying factors on a
+          five-point importance scale — including sound quality, noise cancellation,
+          comfort, durability, weight, style, ease of use, appearance, and price.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Usage Frequency</span>
+          <span class="pill">Device Type</span>
+          <span class="pill">Connectivity</span>
+          <span class="pill">Sound Quality</span>
+          <span class="pill">Noise Cancellation</span>
+          <span class="pill">Comfort</span>
+          <span class="pill">Price & Affordability</span>
+          <span class="pill">Consumer Behavior</span>
+        </div>
+      </div>
+    </section>
+
+    <hr />
+
+    <!-- DATA STORY -->
+    <section id="data-story">
+      <div class="section-label">My Data Story</div>
+      <h2>How I work with data.</h2>
+      <p>
+        This section will document the datasets, methods, and findings from my
+        headphone research project as it develops throughout the semester.
+      </p>
+
+      <div class="story-grid">
+        <div class="story-block wide">
+          <div class="label">Research Question</div>
+          <p>
+            Do college students actually prefer wireless headphones — and if so, why?
+            This survey explored the listening habits, device preferences, and buying
+            priorities of 22 York College students to understand what drives headphone
+            choice in an everyday campus context.
+          </p>
+        </div>
+        <div class="story-block">
+          <div class="label">Data Sources</div>
+          <p>
+            Original survey data collected from 22 York College students in October–November 2026.
+            Respondents spanned all four class years, with Freshmen making up the largest group (9 of 22).
+            Questions covered usage frequency, device type, connectivity preference, primary use cases,
+            and the importance of nine buying factors.
+          </p>
+        </div>
+        <div class="story-block">
+          <div class="label">Key Finding</div>
+          <p>
+            Wireless dominates — but price, not sound quality, is the deciding factor.
+            86% of respondents use wireless or mixed-wireless setups, yet when rating what
+            matters most, price &amp; affordability was the only factor where "Extremely Important"
+            reached 32% of respondents. Not a single person rated price as less than moderately important.
+          </p>
+        </div>
+        <div class="story-block wide">
+          <div class="label">What I Learned</div>
+          <p>
+            The shift toward wireless is clear — AirPods and earbuds together account for
+            59% of preferred device types — but students aren't choosing wireless for audio
+            fidelity. Music listening was universal (100% of respondents), and school work
+            ranked third among use cases (73%), ahead of gaming and phone calls. This suggests
+            that for college students, headphones are tools of focus and multitasking as much
+            as entertainment. The data raises a new question for my research: if sound quality
+            ranks only "moderately important" to most users, how much does Bluetooth codec
+            quality actually matter to the everyday listener?
+          </p>
+        </div>
+      </div>
+      <!-- CHARTS -->
+      <div class="story-grid" style="margin-top:16px;">
+        <div class="chart-block">
+          <div class="label">Survey Data — 22 York College Students</div>
+
+          <div class="chart-tabs">
+            <button class="chart-tab active" onclick="showChart('usage')">Usage Habits</button>
+            <button class="chart-tab" onclick="showChart('type')">Device Type</button>
+            <button class="chart-tab" onclick="showChart('connection')">Wired vs. Wireless</button>
+            <button class="chart-tab" onclick="showChart('importance')">Buying Factors</button>
+            <button class="chart-tab" onclick="showChart('year')">Year in College</button>
+          </div>
+
+          <!-- USAGE -->
+          <div class="chart-panel active" id="chart-usage">
+            <div class="c-row"><div class="c-label">Listening to music</div><div class="c-track"><div class="c-fill" style="width:100%;background:#c2547a"></div></div><div class="c-num">22</div></div>
+            <div class="c-row"><div class="c-label">Watching videos</div><div class="c-track"><div class="c-fill" style="width:81.8%;background:#c2547a"></div></div><div class="c-num">18</div></div>
+            <div class="c-row"><div class="c-label">School work</div><div class="c-track"><div class="c-fill" style="width:72.7%;background:#c2547a"></div></div><div class="c-num">16</div></div>
+            <div class="c-row"><div class="c-label">Phone calls</div><div class="c-track"><div class="c-fill" style="width:68.2%;background:#c2547a"></div></div><div class="c-num">15</div></div>
+            <div class="c-row"><div class="c-label">Gaming</div><div class="c-track"><div class="c-fill" style="width:59.1%;background:#c2547a"></div></div><div class="c-num">13</div></div>
+            <div class="c-row"><div class="c-label">Exercise / sports</div><div class="c-track"><div class="c-fill" style="width:27.3%;background:#e8a0bb"></div></div><div class="c-num">6</div></div>
+            <p class="chart-note">Multi-select question — respondents could choose all that apply.</p>
+          </div>
+
+          <!-- TYPE -->
+          <div class="chart-panel" id="chart-type">
+            <div class="c-row"><div class="c-label">AirPods</div><div class="c-track"><div class="c-fill" style="width:31.8%;background:#c2547a"></div></div><div class="c-num">7</div></div>
+            <div class="c-row"><div class="c-label">Over-ear headphones</div><div class="c-track"><div class="c-fill" style="width:27.3%;background:#c2547a"></div></div><div class="c-num">6</div></div>
+            <div class="c-row"><div class="c-label">Earbuds</div><div class="c-track"><div class="c-fill" style="width:27.3%;background:#c2547a"></div></div><div class="c-num">6</div></div>
+            <div class="c-row"><div class="c-label">Wired headphones</div><div class="c-track"><div class="c-fill" style="width:9.1%;background:#e8a0bb"></div></div><div class="c-num">2</div></div>
+            <div class="c-row"><div class="c-label">Beats Flex</div><div class="c-track"><div class="c-fill" style="width:4.5%;background:#e8a0bb"></div></div><div class="c-num">1</div></div>
+            <p class="chart-note">AirPods + earbuds together = 59% of preferred device types.</p>
+          </div>
+
+          <!-- CONNECTION -->
+          <div class="chart-panel" id="chart-connection">
+            <div class="donut-row">
+              <div class="donut-svg-wrap">
+                <svg viewBox="0 0 140 140" width="140" height="140">
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#f3e0e7" stroke-width="22"/>
+                  <!-- Wireless 50% = ~157deg of 314 circumference -->
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#c2547a" stroke-width="22"
+                    stroke-dasharray="157 314" stroke-dashoffset="78.5" transform="rotate(-90 70 70)"/>
+                  <!-- Both 36.4% -->
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#e8a0bb" stroke-width="22"
+                    stroke-dasharray="114 314" stroke-dashoffset="-78.5" transform="rotate(-90 70 70)"/>
+                  <!-- Wired 9.1% -->
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#2d1a24" stroke-width="22"
+                    stroke-dasharray="29 314" stroke-dashoffset="-192.5" transform="rotate(-90 70 70)"/>
+                  <!-- Not sure 4.5% -->
+                  <circle cx="70" cy="70" r="50" fill="none" stroke="#d8c0c8" stroke-width="22"
+                    stroke-dasharray="14 314" stroke-dashoffset="-221.5" transform="rotate(-90 70 70)"/>
+                  <text x="70" y="66" text-anchor="middle" font-size="20" font-weight="600" fill="#2d1a24" font-family="DM Sans,sans-serif">86%</text>
+                  <text x="70" y="82" text-anchor="middle" font-size="9" fill="#999" font-family="DM Sans,sans-serif">wireless</text>
+                </svg>
+              </div>
+              <div class="donut-legend">
+                <div class="d-item"><div class="d-dot" style="background:#c2547a"></div>Wireless only<div class="d-val">11</div></div>
+                <div class="d-item"><div class="d-dot" style="background:#e8a0bb"></div>Both wired &amp; wireless<div class="d-val">8</div></div>
+                <div class="d-item"><div class="d-dot" style="background:#2d1a24"></div>Wired only<div class="d-val">2</div></div>
+                <div class="d-item"><div class="d-dot" style="background:#d8c0c8"></div>Not sure<div class="d-val">1</div></div>
+              </div>
+            </div>
+            <p class="chart-note">86% of respondents use wireless or mixed-wireless setups.</p>
+          </div>
+
+          <!-- IMPORTANCE HEATMAP -->
+          <div class="chart-panel" id="chart-importance">
+            <div class="heat-wrap">
+              <table class="heat-table">
+                <thead>
+                  <tr>
+                    <th style="text-align:right;padding-right:8px;"></th>
+                    <th>Not at all</th>
+                    <th>Slightly</th>
+                    <th>Moderately</th>
+                    <th>Very</th>
+                    <th>Extremely</th>
+                  </tr>
+                </thead>
+                <tbody id="heat-tbody"></tbody>
+              </table>
+            </div>
+            <p class="chart-note">Numbers show count of respondents (n = 22). Darker = more responses.</p>
+          </div>
+
+          <!-- YEAR IN COLLEGE -->
+          <div class="chart-panel" id="chart-year">
+            <div class="c-row"><div class="c-label">Freshman</div><div class="c-track"><div class="c-fill" style="width:40.9%;background:#c2547a"></div></div><div class="c-num">9</div></div>
+            <div class="c-row"><div class="c-label">Sophomore</div><div class="c-track"><div class="c-fill" style="width:22.7%;background:#c2547a"></div></div><div class="c-num">5</div></div>
+            <div class="c-row"><div class="c-label">Senior</div><div class="c-track"><div class="c-fill" style="width:22.7%;background:#c2547a"></div></div><div class="c-num">5</div></div>
+            <div class="c-row"><div class="c-label">Junior</div><div class="c-track"><div class="c-fill" style="width:9.1%;background:#e8a0bb"></div></div><div class="c-num">2</div></div>
+            <div class="c-row"><div class="c-label">Prefer not to say</div><div class="c-track"><div class="c-fill" style="width:4.5%;background:#e8a0bb"></div></div><div class="c-num">1</div></div>
+            <p class="chart-note">Freshmen made up the largest group at 41% of respondents.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Kiaura &mdash; York College
+  </footer>
+
+<script>
+  // ── MUSIC SYMBOLS BACKGROUND ──
+  const symbols = ['♩','♪','♫','♬','𝄞','𝄢','♭','♯','𝄽','𝆺𝅥𝅯'];
+  const pinks = ['#ff9ebc','#f06292','#c2547a','#e8a0bb','#ff4d8d','#ffc2d4','#d63a7a','#ffb3c6','#e91e8c','#f8bbd0'];
+  const bg = document.getElementById('music-bg');
+  const COUNT = 28;
+
+  for (let i = 0; i < COUNT; i++) {
+    const el = document.createElement('span');
+    el.className = 'note';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const left = Math.random() * 100;
+    const delay = Math.random() * 18;
+    const dur = 12 + Math.random() * 16;
+    const size = 1 + Math.random() * 1.6;
+    const color = pinks[Math.floor(Math.random() * pinks.length)];
+
+    el.style.cssText = `
+      left: ${left}%;
+      bottom: ${-10 - Math.random() * 20}%;
+      font-size: ${size}rem;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+      color: ${color};
+    `;
+    bg.appendChild(el);
+  }
+
+  function showChart(id) {
+    document.querySelectorAll('.chart-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('chart-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Heatmap
+  const factors = [
+    { label: 'Sound quality',       data: [0, 0, 16, 3, 3] },
+    { label: 'Noise cancellation',  data: [1, 1, 16, 1, 3] },
+    { label: 'Comfort (extended)',  data: [0, 0, 14, 4, 4] },
+    { label: 'Style & design',      data: [1, 1, 16, 3, 1] },
+    { label: 'Ease of use',         data: [0, 0, 17, 3, 2] },
+    { label: 'Durability',          data: [1, 2, 15, 2, 2] },
+    { label: 'Weight',              data: [0, 1, 15, 3, 3] },
+    { label: 'Appearance/colour',   data: [0, 1, 16, 4, 1] },
+    { label: 'Price & affordability', data: [0, 0, 15, 0, 7] },
+  ];
+
+  // accent palette stepped from mist to ink
+  const colColors = ['#f8d8e3','#e8a0bb','#c2547a','#8f3357','#2d1a24'];
+
+  const tbody = document.getElementById('heat-tbody');
+  factors.forEach(f => {
+    const tr = document.createElement('tr');
+    const tdl = document.createElement('td');
+    tdl.className = 'row-label';
+    tdl.textContent = f.label;
+    tr.appendChild(tdl);
+    f.data.forEach((v, i) => {
+      const td = document.createElement('td');
+      td.className = 'heat-cell';
+      const alpha = v === 0 ? 0.08 : 0.15 + (v / 17) * 0.85;
+      td.style.background = hexAlpha(colColors[i], alpha);
+      td.style.color = v >= 10 ? '#fff' : v >= 5 ? colColors[4] : colColors[3];
+      td.textContent = v;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  function hexAlpha(hex, a) {
+    const r = parseInt(hex.slice(1,3),16);
+    const g = parseInt(hex.slice(3,5),16);
+    const b = parseInt(hex.slice(5,7),16);
+    return `rgba(${r},${g},${b},${a.toFixed(2)})`;
+  }
+</script>
+</body>
+</html>
